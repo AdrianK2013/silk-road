@@ -93,3 +93,9 @@ The Silk Road page still has the old colors, since you like me to ask before I c
 🔵 **You:** wait you didn't add these kinda messages
 
 🟠 **Claude:** You're right, I missed my in-between messages from the first build: the line saying I was starting, the "page is up" update, and the two short progress notes about the repo and the live site. I've put them back into CHAT_CONTEXT.md in the order they were sent, and from now on I'll log those as well as my final replies.
+
+🔵 **You:** wait yo u don't add regular messages right
+
+🟠 **Claude:** Right. Only messages about the project go into CHAT_CONTEXT.md: building or changing the page, its design, the repo, the deploy, and questions about the chat log itself. If you ask me something unrelated, like homework or a random fact, that exchange stays out of the file, and I won't mention that I skipped it.
+
+Your questions about the blue and orange colors were saved because they were about this page's design. So far you haven't asked anything off-topic, so nothing has been left out yet.
