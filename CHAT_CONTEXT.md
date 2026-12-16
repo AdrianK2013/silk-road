@@ -24,3 +24,9 @@ If you want the Silk Road page to look different, here are a few directions that
 - **Night market:** a black background with lantern golds and magentas
 
 Want me to restyle it in one of these?
+
+🔵 **You:** do you do it for everyone
+
+🟠 **Claude:** I can't see anyone else's chats, so I can't say for sure, but most likely yes. It isn't something I picked up from you. It comes from how I was trained, so the same default tends to show up for anyone who doesn't ask for a particular look. Dark blue backgrounds, warm accents and purple gradients show up so often in AI-made pages that people have started calling them the "AI look."
+
+The easy way around it is to give me a direction up front, even a short one like "earthy colors," "black and white, newspaper style" or "make it look like a 90s video game." Then I design toward that instead of falling back on my default.
