@@ -30,3 +30,9 @@ Want me to restyle it in one of these?
 🟠 **Claude:** I can't see anyone else's chats, so I can't say for sure, but most likely yes. It isn't something I picked up from you. It comes from how I was trained, so the same default tends to show up for anyone who doesn't ask for a particular look. Dark blue backgrounds, warm accents and purple gradients show up so often in AI-made pages that people have started calling them the "AI look."
 
 The easy way around it is to give me a direction up front, even a short one like "earthy colors," "black and white, newspaper style" or "make it look like a 90s video game." Then I design toward that instead of falling back on my default.
+
+🔵 **You:** can you not do it anymore
+
+🟠 **Claude:** Done. From now on I'll skip the dark blue and orange combination and choose colors that fit each project.
+
+The Silk Road page still has the old colors, since you like me to ask before I change a project. Want me to restyle it in one of the four directions I listed (desert gold, silk scroll, Persian garden or night market)?
