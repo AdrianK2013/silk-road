@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Silk Road</title>
+<meta name="claude:search" content="An animated one-page explainer on why the Silk Road mattered. A caravan crosses a lapis-blue map from Chang'an to Constantinople, then the page walks through the goods, faiths, inventions and diseases that moved along the routes, with a scrolling timeline and large key figures. Like an illustrated museum exhibit or history poster about ancient trade between China, Central Asia and the Mediterranean.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--lapis:#16357a;--deep:#0d2152;--sand:#f1d9a6;--dune:#d9b46a;--silk:#e0472b;--bg:light-dark(#fbf3e2,#0b1838);--ink:light-dark(#1b1a2e,#f4ead3);--soft:light-dark(#5b5568,#b9b2c9);--card:light-dark(#fff9ec,#13264f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Philosopher,Georgia,serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(32px,4.6vw,48px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(ellipse at 70% 10%,#24489a 0,var(--lapis) 45%,var(--deep) 100%);color:#f4ead3;position:relative;overflow:hidden}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:18px;font-weight:700;letter-spacing:.02em}
+.hero .top span{color:var(--dune)}
+.hero h1{font-size:clamp(36px,5vw,62px);max-width:20ch;margin-top:clamp(16px,3vw,32px);color:#fff4dc}
+.hero p.lede{max-width:58ch;font-size:clamp(17px,1.6vw,19px);color:#e8dcc0;margin:0}
+.map{display:block;width:100%;height:auto;margin-top:12px}
+.map .land{fill:#1f458f}
+.map .route{fill:none;stroke:var(--sand);stroke-width:3.2;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(241,217,166,.6))}
+.map .sea{fill:none;stroke:#7fb0ff;stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round;opacity:.75;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-44}}
+.map .city circle{fill:var(--silk);stroke:#fff4dc;stroke-width:2}
+.map .city .pulse{fill:none;stroke:var(--silk);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(3);opacity:0}}
+.map text{fill:#fff4dc;font:600 15px Karla,sans-serif}
+.map .region{fill:#9fb8e8;font:italic 400 14px Philosopher,serif;letter-spacing:.06em}
+.map .star{fill:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.map .dune{fill:#c9a35a;opacity:.45}
+.map .peak{fill:#e8eefc;opacity:.85}
+.hero .legend{display:flex;flex-wrap:wrap;gap:8px 22px;padding:6px 0 26px;font-size:14px;color:#d8cdb4}
+.hero .legend i{display:inline-block;width:26px;height:0;border-top:3px solid var(--sand);vertical-align:middle;margin-right:8px}
+.hero .legend i.s{border-top:3px dotted #7fb0ff}
+.hero .legend i.c{width:11px;height:11px;border:2px solid #fff4dc;border-radius:50%;background:var(--silk)}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">The Silk Road <span>130 BCE – 1450s CE</span></div>
+    <h1>The road that wired the old world together</h1>
+    <p class="lede">For roughly fifteen centuries, a web of caravan tracks and sea lanes carried silk west and silver east. Far more important than the cargo was everything that hitched a ride: religions, alphabets, paper, crops, art, and even plague.</p>
+    <svg class="map" id="map" viewBox="0 70 1200 360" role="img" aria-label="Animated map of the Silk Road from Chang'an in China west to Constantinople, with a caravan travelling the route">
+      <g id="stars"></g>
+      <path class="land" d="M0,150 C120,120 260,110 380,140 C520,120 640,110 760,130 C900,110 1060,130 1200,150 L1200,430 L0,430 Z" opacity=".55"/>
+      <path class="land" d="M0,200 C150,170 320,190 480,200 C640,190 820,175 1000,200 C1080,210 1150,205 1200,210 L1200,430 L0,430 Z"/>
+      <g id="dunes"></g>
+      <g id="peaks"></g>
+      <text class="region" x="830" y="300">Taklamakan Desert</text>
+      <text class="region" x="630" y="252">Pamir Mountains</text>
+      <text class="region" x="400" y="380">Persia</text>
+      <text class="region" x="40" y="320">Mediterranean</text>
+      <path class="sea" d="M200,300 C260,370 380,400 520,395 C700,390 860,400 980,380 C1050,365 1090,330 1100,300"/>
+      <path id="route" class="route" d="M120,215 C160,250 170,270 200,280 S290,310 330,300 S470,250 520,250 S590,215 620,222 S720,240 760,232 S860,205 920,222 S1030,265 1080,262"/>
+      <g id="cities"></g>
+      <g id="caravan" style="opacity:0;transition:opacity .8s"></g>
+    </svg>
+    <div class="legend"><span><i></i>Overland caravan routes</span><span><i class="s"></i>Maritime Silk Road</span><span><i class="c"></i>Major trading city</span></div>
+  </div>
+</header>
+
+<style>
+nav.bar{position:sticky;top:0;z-index:5;background:var(--silk);color:#fff}
+nav.bar .wrap{display:flex;gap:6px;padding-block:6px}
+nav.bar a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 14px;border-radius:8px;white-space:nowrap}
+nav.bar a:hover,nav.bar a:focus-visible{background:rgba(255,255,255,.18);outline:none}
+@media(max-width:900px){nav.bar{position:static}}
+</style>
+<nav class="bar"><div class="wrap scroll">
+  <a href="#why">Why it mattered</a><a href="#goods">What moved</a><a href="#ideas">Ideas &amp; faiths</a><a href="#timeline">Timeline</a><a href="#legacy">Legacy</a>
+</div></nav>
+
+<style>
+#why{padding:clamp(48px,7vw,90px) 0}
+.why-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:820px){.why-grid{grid-template-columns:minmax(0,1fr)}}
+.why-grid p{color:var(--soft);margin:0 0 1em;max-width:62ch}
+.why-grid p strong{color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fig{background:var(--card);border-radius:14px;padding:20px 18px}
+.fig b{display:block;font:700 clamp(36px,5vw,54px)/1 Philosopher,serif;color:var(--silk)}
+.fig span{font-size:15px;color:var(--soft)}
+</style>
+<section id="why"><div class="wrap why-grid">
+  <div class="rv">
+    <h2>Not one road, but a living network</h2>
+    <p>The name "Silk Road" was only coined in 1877, by the German geographer Ferdinand von Richthofen. The people who used it never saw a single highway. They saw a <strong>shifting web of routes</strong> linking oasis towns, mountain passes and ports, where goods changed hands many times and few traders ever travelled the whole length.</p>
+    <p>That relay structure is exactly why it mattered. Every handover was a meeting between cultures, so the network acted like the <strong>first long-distance communication system</strong> between China, India, Persia, the Arab world and Europe. Wealth built cities like Samarkand and Merv; ideas built civilisations.</p>
+    <p>When the Han dynasty envoy <strong>Zhang Qian</strong> returned from Central Asia around 126 BCE with reports of the "heavenly horses" of Ferghana, the Chinese court began pushing trade and garrisons westward. Within decades, Chinese silk was turning up in Rome, where senators complained about the gold flowing east to pay for it.</p>
+  </div>
+  <div class="figs rv">
+    <div class="fig"><b data-n="6400">0</b><span>km of overland route, Chang'an to the Mediterranean</span></div>
+    <div class="fig"><b data-n="1500">0</b><span>years of continuous use, give or take</span></div>
+    <div class="fig"><b data-n="33">0</b><span>sites in the Chang'an–Tianshan corridor on the UNESCO World Heritage list (2014)</span></div>
+    <div class="fig"><b data-n="3">0</b><span>continents connected: Asia, Europe and Africa</span></div>
+  </div>
+</div></section>
+
+<style>
+#goods{background:var(--lapis);color:#f4ead3;padding:clamp(48px,7vw,90px) 0;overflow:hidden}
+#goods p.sub{color:#d3cbe0;max-width:60ch;margin:0 0 28px}
+.lane{margin:18px 0}
+.lane h3{font-size:20px;color:var(--dune);display:flex;align-items:center;gap:10px}
+.lane h3 svg{width:56px;height:14px}
+.belt{display:flex;gap:14px;width:max-content;animation:belt 38s linear infinite}
+.lane.rev .belt{animation-direction:reverse}
+.belt:hover{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(-50%)}}
+.good{background:#1f458f;border-radius:14px;padding:14px 18px;width:230px;flex:none}
+.good svg{width:44px;height:44px;display:block;margin-bottom:6px}
+.good b{display:block;font-size:17px;color:#fff4dc}
+.good span{font-size:14px;color:#c5cde6;line-height:1.4;display:block}
+</style>
+<section id="goods">
+  <div class="wrap">
+    <h2 class="rv">What travelled the road</h2>
+    <p class="sub rv">Goods flowed both ways, and the most valuable were light, durable and rare. Hover a lane to pause it.</p>
+    <div class="lane"><h3>Westward from China and the East <svg viewBox="0 0 56 14"><path d="M54 7H4M10 1 3 7l7 6" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></h3><div class="scroll-x"><div class="belt" id="west"></div></div></div>
+    <div class="lane rev"><h3>Eastward from Persia, India and Rome <svg viewBox="0 0 56 14"><path d="M2 7h50M46 1l7 6-7 6" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></h3><div class="scroll-x"><div class="belt" id="east"></div></div></div>
+  </div>
+</section>
+
+<style>
+#ideas{padding:clamp(48px,7vw,90px) 0}
+#ideas p.sub{color:var(--soft);max-width:62ch;margin:0 0 28px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.idea{background:var(--card);border-radius:16px;padding:22px;position:relative;overflow:hidden}
+.idea .glyph{width:64px;height:64px;margin-bottom:10px}
+.idea h3{font-size:24px}
+.idea p{margin:0;color:var(--soft);font-size:16px}
+.idea .path{fill:none;stroke:var(--silk);stroke-width:3;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.6s ease .2s}
+.idea.in .path{stroke-dashoffset:0}
+</style>
+<section id="ideas"><div class="wrap">
+  <h2 class="rv">The real cargo: ideas</h2>
+  <p class="sub rv">Silk faded and spices were eaten, but what spread along the routes reshaped how billions of people pray, write, count and eat to this day.</p>
+  <div class="ideas" id="ideaGrid"></div>
+</div></section>
+
+<style>
+#timeline{background:var(--sand);color:#2a2238;padding:clamp(48px,7vw,90px) 0}
+#timeline h2{color:var(--deep)}
+.tl{position:relative;margin-top:30px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:3px;background:#c8a35b}
+.tl .fill{position:absolute;left:11px;top:6px;width:3px;background:var(--silk);height:0;transition:height .3s linear}
+.ev{position:relative;padding:0 0 26px;max-width:760px}
+.ev::before{content:"";position:absolute;left:-30px;top:6px;width:15px;height:15px;border-radius:50%;background:#fbf3e2;border:3px solid var(--silk)}
+.ev time{font-weight:700;color:var(--silk);font-size:15px}
+.ev h3{font-size:22px;margin:2px 0 4px;color:var(--deep)}
+.ev p{margin:0;color:#4c4357}
+</style>
+<section id="timeline"><div class="wrap">
+  <h2 class="rv">Fifteen centuries on the road</h2>
+  <div class="tl" id="tl"><div class="fill" id="tlFill"></div></div>
+</div></section>
+
+<style>
+#legacy{background:var(--deep);color:#f4ead3;padding:clamp(48px,7vw,90px) 0}
+.leg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:820px){.leg{grid-template-columns:minmax(0,1fr)}}
+.leg p{color:#d3cbe0;max-width:60ch}
+.leg ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.leg li{background:#16357a;border-radius:12px;padding:14px 16px 14px 18px;border-left:4px solid var(--silk)}
+.leg li b{color:#fff4dc}
+.globe{width:min(100%,380px);margin:0 auto;display:block}
+.globe .orbit{fill:none;stroke:var(--dune);stroke-width:1.5;stroke-dasharray:4 6;transform-origin:200px 200px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{background:#081330;color:#9fa9c6;font-size:14px;padding:22px 0}
+</style>
+<section id="legacy"><div class="wrap leg">
+  <div class="rv">
+    <h2>Why it still matters</h2>
+    <p>The Silk Road declined as sea routes grew cheaper and the Mongol peace broke apart, and after the fall of Constantinople in 1453 Europeans went looking for ways around it by sea. That search led directly to the age of ocean exploration. In a real sense, the modern globalised world is the Silk Road's descendant.</p>
+    <ul>
+      <li><b>Globalisation's prototype.</b> It showed how trade links distant economies, and how a shock in one place travels to all the others.</li>
+      <li><b>Cultural mixing.</b> Gandharan Buddhas with Greek drapery and Persian motifs on Chinese ceramics are the visible proof that cultures borrow and blend.</li>
+      <li><b>Shared risk.</b> The Black Death of the 1340s moved along the same trade arteries, an early lesson in how connected worlds share disease.</li>
+    </ul>
+  </div>
+  <svg class="globe rv" viewBox="0 0 400 400" aria-hidden="true">
+    <circle cx="200" cy="200" r="150" fill="#16357a"/>
+    <path d="M90,170 C140,120 220,130 260,150 C300,140 330,170 320,210 C290,230 240,215 200,235 C160,250 110,230 90,170Z" fill="#1f458f"/>
+    <path d="M95,195 C150,215 200,180 250,200 S310,215 315,195" fill="none" stroke="#f1d9a6" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="95" cy="195" r="7" fill="#e0472b"/><circle cx="315" cy="195" r="7" fill="#e0472b"/>
+    <circle class="orbit" cx="200" cy="200" r="182"/>
+    <circle r="7" fill="#f1d9a6"><animateMotion dur="9s" repeatCount="indefinite" path="M95,195 C150,215 200,180 250,200 S310,215 315,195"/></circle>
+  </svg>
+</div></section>
+<footer><div class="wrap">The Silk Road · an animated explainer. Figures such as route length and years of use are commonly cited approximations.</div></footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+
+// map decorations
+const stars=document.getElementById('stars');
+let s='';for(let i=0;i<70;i++){const x=Math.random()*1200,y=75+Math.random()*70,r=Math.random()*1.4+.4;s+=`<circle class="star" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" style="animation-delay:${(Math.random()*3).toFixed(2)}s"/>`}
+stars.innerHTML=s;
+let d='';for(let i=0;i<9;i++){const x=800+i*16,y=255+(i%3)*12;d+=`<path class="dune" d="M${x},${y} q14,-12 28,0 z"/>`}
+document.getElementById('dunes').innerHTML=d;
+let p='';[[660,200,34],[690,190,44],[722,200,36],[748,206,28],[640,208,22]].forEach(([x,y,h])=>{p+=`<path class="peak" d="M${x-h*.7},${y} L${x},${y-h} L${x+h*.7},${y} Z"/>`});
+document.getElementById('peaks').innerHTML=p;
+
+const cities=[['Constantinople',120,215,-30,-18],['Antioch',200,280,-20,26],['Baghdad',330,300,-24,28],['Merv',520,250,-14,30],['Samarkand',620,222,-40,-18],['Kashgar',760,232,-26,30],['Dunhuang',920,222,-30,-18],["Chang'an",1080,262,-26,30]];
+document.getElementById('cities').innerHTML=cities.map(([n,x,y,dx,dy],i)=>`<g class="city" style="opacity:0;transition:opacity .6s" data-i="${i}"><circle class="pulse" cx="${x}" cy="${y}" r="7" style="animation-delay:${i*.3}s"/><circle cx="${x}" cy="${y}" r="7"/><text x="${x+dx}" y="${y+dy}">${n}</text></g>`).join('');
+
+// draw route east to west
+const route=document.getElementById('route');
+const L=route.getTotalLength();
+route.style.strokeDasharray=L;route.style.strokeDashoffset=reduce?0:-L;
+const cityEls=[...document.querySelectorAll('.city')];
+if(reduce){cityEls.forEach(c=>c.style.opacity=1)}
+else{
+  requestAnimationFrame(()=>{route.style.transition='stroke-dashoffset 4s ease-in-out';route.style.strokeDashoffset=0});
+  cityEls.slice().reverse().forEach((c,i)=>setTimeout(()=>c.style.opacity=1,300+i*480));
+}
+
+// caravan: camels following the route
+const car=document.getElementById('caravan');
+const camel=c=>`<g><ellipse cx="0" cy="-9" rx="11" ry="6" fill="${c}"/><circle cx="-3" cy="-15" r="4" fill="${c}"/><path d="M8,-10 L14,-20 L18,-19" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-7,-5 v8 M-2,-5 v8 M4,-5 v8 M8,-5 v8" stroke="${c}" stroke-width="2"/></g>`;
+const cols=['#fff4dc','#f1d9a6','#e0472b','#f1d9a6'];
+const camels=cols.map(c=>{const g=document.createElementNS(NS,'g');g.innerHTML=camel(c);car.appendChild(g);return g});
+let t0=null;
+function step(ts){
+  if(!t0)t0=ts;
+  const base=((ts-t0)/30000)%1;
+  camels.forEach((g,i)=>{
+    const f=(base+i*.018)%1;           // east -> west
+    const pt=route.getPointAtLength(L*(1-f));
+    const ahead=route.getPointAtLength(Math.max(0,L*(1-f)-2));
+    const flip=ahead.x<pt.x?-1:1;
+    const bob=Math.sin(ts/180+i)*1.4;
+    g.setAttribute('transform',`translate(${pt.x},${pt.y+bob}) scale(${flip},1)`);
+  });
+  requestAnimationFrame(step);
+}
+if(!reduce)setTimeout(()=>{requestAnimationFrame(step);setTimeout(()=>car.style.opacity=1,80)},3600);
+else{car.style.opacity=1;camels.forEach((g,i)=>{const pt=route.getPointAtLength(L*(.55+i*.02));g.setAttribute('transform',`translate(${pt.x},${pt.y}) scale(-1,1)`)})}
+
+// goods
+const icon={
+ silk:'<path d="M6 30c8-14 24-14 32 0" stroke="#e0472b" stroke-width="5" fill="none"/><path d="M6 20c8-14 24-14 32 0" stroke="#f1d9a6" stroke-width="5" fill="none"/>',
+ jar:'<path d="M15 8h14v6c6 4 8 10 6 18-2 6-8 8-13 8s-11-2-13-8c-2-8 0-14 6-18z" fill="#f1d9a6"/><path d="M12 24h20" stroke="#16357a" stroke-width="3"/>',
+ leaf:'<path d="M8 36C8 16 22 6 38 6 38 24 28 38 8 36z" fill="#7cc4a0"/><path d="M10 34 30 14" stroke="#16357a" stroke-width="2"/>',
+ scroll:'<rect x="8" y="8" width="28" height="28" rx="3" fill="#fff4dc"/><path d="M14 16h16M14 22h16M14 28h10" stroke="#16357a" stroke-width="2.5"/>',
+ horse:'<path d="M10 36V22l8-12 6 4 8-2 4 8-6 2v14" stroke="#f1d9a6" stroke-width="4" fill="none" stroke-linejoin="round"/>',
+ gem:'<path d="M22 6 36 18 22 38 8 18z" fill="#7fb0ff"/><path d="M8 18h28M22 6v32" stroke="#16357a" stroke-width="1.5"/>',
+ coin:'<circle cx="22" cy="22" r="15" fill="#d9b46a"/><circle cx="22" cy="22" r="9" fill="none" stroke="#16357a" stroke-width="2"/>',
+ glass:'<path d="M12 8h20l-4 14a6 6 0 0 1-12 0z" fill="#9fdcf0" opacity=".9"/><path d="M22 28v8M15 38h14" stroke="#9fdcf0" stroke-width="3"/>',
+ grape:'<g fill="#a06bd6"><circle cx="16" cy="16" r="5"/><circle cx="27" cy="16" r="5"/><circle cx="21" cy="25" r="5"/><circle cx="12" cy="26" r="5"/><circle cx="30" cy="26" r="5"/><circle cx="21" cy="34" r="5"/></g>',
+ fire:'<path d="M22 6c4 8 12 12 12 22a12 12 0 0 1-24 0c0-6 4-8 6-12 1 4 3 6 5 6-2-6-1-11 1-16z" fill="#e0472b"/>'
+};
+const west=[['silk','Silk','So prized in Rome it was worth its weight in gold, and China kept its making a secret for centuries.'],['jar','Porcelain','Fine Chinese ceramics, copied for centuries by Persian and later European potters.'],['leaf','Tea','Spread across Central Asia and later became a daily ritual from Tibet to Turkey.'],['scroll','Paper','Invented in Han China; papermaking reached Samarkand by the 8th century and then the Islamic world.'],['fire','Gunpowder','A Chinese discovery that reached the Middle East and Europe by the 13th century.']];
+const east=[['horse','Horses','The swift horses of Ferghana were what first drew Han China westward.'],['glass','Glassware','Roman and Syrian glass was an exotic luxury in China.'],['coin','Silver and gold','Rome and Persia paid for silk in precious metal.'],['grape','Grapes and alfalfa','New crops brought back from Central Asia changed Chinese farming and wine.'],['gem','Gems and lapis','Afghan lapis lazuli coloured paintings from Dunhuang to Renaissance Italy.']];
+const card=([k,n,t])=>`<div class="good"><svg viewBox="0 0 44 44">${icon[k]}</svg><b>${n}</b><span>${t}</span></div>`;
+document.getElementById('west').innerHTML=[...west,...west].map(card).join('');
+document.getElementById('east').innerHTML=[...east,...east].map(card).join('');
+
+// ideas
+const ideas=[
+ ['Buddhism','Monks and merchants carried it from India through Central Asia into China by the 1st century CE; the cave temples at Dunhuang hold its painted record.','M10 50 Q32 10 54 50'],
+ ['Islam','From the 8th century, Muslim merchants and scholars spread the faith across Central Asia, and oasis cities became centres of learning.','M8 40 C20 10 44 10 56 40'],
+ ['Christianity & Manichaeism','Nestorian Christians reached Chang\'an by 635 CE, recorded on a stone stele that still survives in Xi\'an.','M8 32 H56 M32 8 V56'],
+ ['Paper & printing','Paper spread west to Samarkand and Baghdad, making books cheaper and fuelling the Islamic Golden Age.','M12 14 H52 V50 H12 Z'],
+ ['Numbers & science','Indian numerals, including zero, travelled west through Persian and Arab scholars to Europe. Astronomy and medicine moved the same way.','M14 50 L32 14 L50 50 M20 38 H44'],
+ ['Art & music','Greek-style sculpture shaped Buddhist art in Gandhara, and instruments like the lute-family pipa travelled east to China.','M12 32 C22 12 42 52 52 32']
+];
+document.getElementById('ideaGrid').innerHTML=ideas.map(([h,t,dp])=>`<article class="idea rv"><svg class="glyph" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="var(--sand)" opacity=".5"/><path class="path" d="${dp}"/></svg><h3>${h}</h3><p>${t}</p></article>`).join('');
+
+// timeline
+const evs=[
+ ['c. 138–126 BCE','Zhang Qian\'s mission','A Han envoy crosses into Central Asia and returns with the knowledge that opens the western routes.'],
+ ['c. 130 BCE','The routes open','Han China begins regular trade and diplomacy westward, the conventional start of the Silk Road.'],
+ ['1st century CE','Buddhism reaches China','Missionaries and merchants carry Buddhist texts and art east along the caravan routes.'],
+ ['618–907','Tang golden age','Chang\'an becomes one of the largest, most cosmopolitan cities on Earth, home to traders from across Asia.'],
+ ['751','Battle of Talas','Abbasid and Tang armies clash in Central Asia; tradition links the battle to papermaking reaching Samarkand.'],
+ ['13th century','The Mongol peace','The Mongol Empire unifies most of the route, making long journeys safer than ever before.'],
+ ['1271–1295','Marco Polo\'s journey','The Venetian\'s account of travels to Yuan China fires European imaginations for centuries.'],
+ ['1340s','The Black Death','Plague spreads westward along trade routes and kills a third or more of Europe\'s people.'],
+ ['1453','Constantinople falls','Ottoman control of the western end and the rise of sea trade push the overland routes into decline.'],
+ ['2014','UNESCO World Heritage','The Chang\'an–Tianshan corridor of the Silk Roads is inscribed as a World Heritage Site.']
+];
+const tl=document.getElementById('tl');
+tl.insertAdjacentHTML('beforeend',evs.map(([d,h,t])=>`<div class="ev rv"><time>${d}</time><h3>${h}</h3><p>${t}</p></div>`).join(''));
+const fill=document.getElementById('tlFill');
+function tlFill(){const r=tl.getBoundingClientRect();const prog=Math.min(1,Math.max(0,(innerHeight*.7-r.top)/r.height));fill.style.height=(prog*(r.height-12))+'px'}
+addEventListener('scroll',tlFill,{passive:true});addEventListener('resize',tlFill);tlFill();
+
+// reveal on scroll + counters
+const count=el=>{const n=+el.dataset.n;if(reduce){el.textContent=n.toLocaleString();return}const st=performance.now();const tick=now=>{const k=Math.min(1,(now-st)/1600);el.textContent=Math.round(n*(1-(1-k)**3)).toLocaleString();if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
